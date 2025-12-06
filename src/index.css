@@ -1,0 +1,943 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tailwind deve vir depois dos @import */
+
+:root {
+  --color-purple: #8b5cf6;
+  --color-blue-dark: #1e3a8a;
+  /* map red/yellow to purple/white to enforce palette: purple, black, white */
+  --color-red: #7c3aed; /* purple-600 (used as accent instead of red) */
+  --color-black: #111827;
+  --color-white: #ffffff;
+  --color-yellow: #ffffff; /* map yellow to white for highlights */
+  --color-cyan: #06b6d4;
+  --color-green-light: #4ade80;
+  --color-purple-light: #a78bfa;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  /* Pulso sutil e mais lento */
+  animation: pulse-slow 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* filtro para tingir ícones em roxo (ajuste para combinar com purple-600) */
+.filter-purple {
+  /* aproximar #a36cfd para ícones monocromáticos; inclui drop-shadow suave */
+  filter: invert(13%) sepia(72%) saturate(800%) hue-rotate(265deg) brightness(95%) contrast(90%) drop-shadow(0 0 6px rgba(163,108,253,0.35));
+}
+
+.text-purple-custom {
+  color: #a36cfd !important;
+}
+
+@keyframes subtleFloatText {
+  0% { transform: translateY(0); filter: brightness(1); }
+  50% { transform: translateY(-3px); filter: brightness(1.02); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
+
+.animate-subtle {
+  animation: subtleFloatText 8s ease-in-out infinite;
+}
+
+/* filter to approximate #b57fff for icons in dark mode */
+.filter-b57 {
+  /* use same purple tint as filter-purple to avoid pink tones, with soft drop-shadow */
+  filter: invert(13%) sepia(72%) saturate(800%) hue-rotate(265deg) brightness(95%) contrast(90%) drop-shadow(0 0 6px rgba(163,108,253,0.35));
+}
+
+.font-display {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Tech monospace for hero description */
+.tech-mono {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+}
+
+/* Adaptive Glassmorphism panel used in Hero description */
+.glass-panel {
+  border-radius: 12px;
+  padding: 32px; /* increased padding for breathing room */
+  transition: background-color 360ms ease, border-color 360ms ease, box-shadow 360ms ease, color 360ms ease, backdrop-filter 360ms ease;
+}
+
+/* Dark theme variant */
+.dark .glass-panel {
+  background: rgba(0,0,0,0.60);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(138,43,226,0.5);
+  box-shadow: 0 0 15px rgba(138,43,226,0.2);
+  color: #ffffff;
+}
+
+/* Light theme variant */
+.light .glass-panel {
+  background: rgba(255,255,255,0.25);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(138,43,226,0.3);
+  box-shadow: 0 8px 32px rgba(31,38,135,0.15);
+  color: #1a1a1a;
+}
+
+/* slow reveal animation */
+@keyframes slowReveal {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.slow-reveal {
+  opacity: 0;
+  animation: slowReveal 2.5s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slow-reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* Hero title: gradient text + neon glow */
+.hero-title {
+  background: linear-gradient(90deg, #FFFFFF 0%, #E0BBE4 50%, #957DAD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 8px rgba(138,43,226,0.55), 0 0 18px rgba(138,43,226,0.28);
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Slight adjustment for light theme to keep contrast */
+.light .hero-title {
+  background: linear-gradient(90deg, #222222 0%, #D6C0EB 50%, #7F5BAF 100%);
+  text-shadow: 0 0 6px rgba(138,43,226,0.28), 0 0 12px rgba(138,43,226,0.16);
+}
+
+/* Slight stronger glow on dark theme */
+.dark .hero-title {
+  background: linear-gradient(90deg, #FFFFFF 0%, #E0BBE4 50%, #B26BFF 100%);
+  text-shadow: 0 0 10px rgba(138,43,226,0.7), 0 0 22px rgba(138,43,226,0.35);
+}
+
+/* Hero name (Leyga) - plain styling to avoid gradient artifacts */
+.hero-title .hero-name {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(90deg, #A020F0 0%, #E0BBE4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 4px rgba(160,32,240,0.4);
+  font-weight: 700;
+  display: inline-block;
+  margin-left: 0.5rem;
+}
+
+/* Animação de tilt para a borda do vídeo */
+@keyframes tilt {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+.animate-tilt {
+  /* Tilt muito sutil e suave */
+  animation: tilt 20s infinite linear;
+}
+
+/* Nova animação de rotação */
+@keyframes float {
+   0%, 100% { 
+    transform: translateY(0px) scale(1);
+    filter: brightness(1);
+  }
+  50% { 
+    transform: translateY(-10px) scale(1.02);
+    filter: brightness(1.1);
+  }
+}
+
+.animate-float {
+  /* Movimento muito sutil para evitar distração */
+  animation: float 12s ease-in-out infinite;
+}
+
+/* Animação de gradiente atualizada */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  /* Gradiente bem lento e discreto */
+  background-size: 200% 200%;
+  animation: gradientFlow 30s ease infinite;
+}
+
+/* Adicione a animação do contorno */
+@keyframes borderFlow {
+  0%, 100% { 
+    transform: rotate(0deg);
+    opacity: 0.5;
+  }
+  25% { 
+    transform: rotate(90deg);
+    opacity: 0.75;
+  }
+  50% { 
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+  75% { 
+    transform: rotate(270deg);
+    opacity: 0.75;
+  }
+}
+
+.animate-border-flow {
+  /* Menos rotação, efeito mais suave */
+  animation: borderFlow 10s linear infinite;
+  opacity: 0.5;
+}
+
+/* Adicione a animação RGB */
+@keyframes rgbFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-rgb {
+  /* Removido visual RGB agressivo; manter muito sutil caso usado */
+  background-size: 200% 200%;
+  animation: rgbFlow 30s ease infinite;
+}
+
+/* Nova animação de mudança de cores mais rápida */
+@keyframes colorChange {
+  0% { background-position: 0% 50%; }
+  33% { background-position: 100% 50%; }
+  66% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Animação de rotação lenta dos cards */
+@keyframes cardFloat {
+  0%, 100% { 
+    transform: rotate(-1deg) translateY(0px);
+  }
+  25% { 
+    transform: rotate(0deg) translateY(-5px);
+  }
+  75% { 
+    transform: rotate(1deg) translateY(5px);
+  }
+}
+
+.animate-card-float {
+  animation: cardFloat 20s ease-in-out infinite;
+}
+
+/* Animação retangular lenta dos cards */
+@keyframes card-float-rect {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(5px, 5px);
+  }
+  50% {
+    transform: translate(0, 10px);
+  }
+  75% {
+    transform: translate(-5px, 5px);
+  }
+}
+
+.animate-card-float-rect {
+  animation: card-float-rect 30s ease-in-out infinite;
+}
+
+/* Animação RGB mais rápida */
+@keyframes rgbShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Animação de gradiente horizontal para texto */
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  animation: gradient-x 3s ease infinite;
+}
+
+/* Animação contínua e suave de gradiente (mais lenta e chamativa) */
+@keyframes gradient-continuous {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-gradient-continuous {
+  animation: gradient-continuous 8s linear infinite;
+}
+
+/* Animação da sombra dos cards */
+@keyframes glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.75;
+  }
+}
+
+.animate-glow {
+  /* Sombra muito suave e lenta */
+  animation: glow 12s ease-in-out infinite;
+}
+
+/* Animação da sombra mais lenta */
+@keyframes glow-slow {
+  0%, 100% {
+    transform: scale(1);
+    filter: blur(16px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    filter: blur(20px);
+    opacity: 0.7;
+  }
+}
+
+.animate-glow-slow {
+  animation: glow-slow 18s ease-in-out infinite;
+}
+
+/* Animação RGB rápida para o fundo do vídeo */
+@keyframes rgbFast {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-rgb-fast {
+  /* Não tão rápido para evitar flicker */
+  animation: rgbFast 8s linear infinite;
+}
+
+/* Animação de mudança de cores do card */
+@keyframes cardColorShift {
+  0% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+  33% {
+    background-position: 50% 50%;
+    filter: hue-rotate(60deg);
+  }
+  66% {
+    background-position: 100% 50%;
+    filter: hue-rotate(-60deg);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+}
+
+/* Animações para a troca de cores dos cards */
+@keyframes darkCardShift {
+  0% { background: #dc2626; }
+  33% { background: #000000; }
+  66% { background: #8b5cf6; }
+  100% { background: #dc2626; }
+}
+
+@keyframes lightCardShift {
+  0% { background: #fbbf24; }
+  20% { background: #8b5cf6; }
+  40% { background: #ffffff; }
+  60% { background: #06b6d4; }
+  80% { background: #4ade80; }
+  100% { background: #fbbf24; }
+}
+
+.animate-dark-card {
+  /* Cards dark com transição suave entre 2 tons */
+  animation: darkCardShift 20s linear infinite;
+  transition: background 0.6s ease;
+}
+
+.animate-light-card {
+  /* Cards light com transição lenta e discreta */
+  animation: lightCardShift 25s linear infinite;
+  transition: background 0.6s ease;
+}
+
+/* Animação do pulso neon */
+@keyframes neonPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* Animação do anel do botão play */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-neon-pulse {
+  animation: neonPulse 6s ease infinite;
+}
+
+/* Animação RGB para sombra neon */
+@keyframes rgbShift {
+  0% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: hue-rotate(180deg) brightness(1.2);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(360deg) brightness(1);
+  }
+}
+
+/* Animação de ping mais lenta para o anel */
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+}
+
+/* Animação sutil para o ícone play */
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 5s ease-in-out infinite;
+}
+
+/* Animação de bounce suave para o play */
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.05);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 6s ease-in-out infinite;
+}
+
+/* Animação mais lenta de inclinação para o brilho */
+@keyframes tilt-slow {
+  0%, 100% { 
+    transform: rotate(-2deg) scale(1);
+    filter: hue-rotate(0deg);
+  }
+  50% { 
+    transform: rotate(2deg) scale(1.05);
+    filter: hue-rotate(60deg);
+  }
+}
+
+/* Animação de deslocamento do gradiente */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+    transform: scale(0.95);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: scale(1.05);
+  }
+  100% {
+    background-position: 0% 50%;
+    transform: scale(0.95);
+  }
+}
+
+.animate-tilt-slow {
+  animation: tilt-slow 14s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 30s ease infinite;
+}
+
+/* Animação do contorno brilhoso */
+@keyframes border-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes border-glow-blur {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+.animate-border-glow {
+  animation: border-glow 10s ease-in-out infinite;
+}
+
+.animate-border-glow-blur {
+  animation: border-glow-blur 10s ease-in-out infinite;
+}
+
+/* Animação de pulso do contorno */
+@keyframes border-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    filter: hue-rotate(180deg);
+  }
+}
+
+.animate-border-pulse {
+  animation: border-pulse 10s ease-in-out infinite;
+}
+
+/* Novas animações para os cards */
+@keyframes gradient-move {
+  0% {
+    background-position: 0% 50%;
+    transform: rotate(-1deg);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: rotate(1deg);
+  }
+  100% {
+    background-position: 0% 50%;
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes text-glow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+.animate-gradient-move {
+  background-size: 200% 200%;
+  animation: gradient-move 30s ease infinite;
+}
+
+.animate-shine {
+  background-size: 200% 100%;
+  animation: shine 18s linear infinite;
+}
+
+.animate-text-glow {
+  animation: text-glow 8s ease-in-out infinite;
+}
+
+/* Animação suave de flutuação para os cards */
+@keyframes card-float-slow {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, 10px);
+  }
+}
+
+.animate-card-float-slow {
+  animation: card-float-slow 14s ease-in-out infinite;
+}
+
+/* Animação horizontal mais rápida para a logo (suave e leve) */
+@keyframes logo-float-horizontal {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-6px) translateY(-2px); }
+  50% { transform: translateX(0) translateY(0); }
+  75% { transform: translateX(6px) translateY(-2px); }
+}
+
+.animate-logo-float {
+  animation: logo-float-horizontal 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bg-size-300 {
+  background-size: 300% 100%;
+}
+
+.bg-size-100 {
+  background-size: 100% 100%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-purple), #5b21b6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #7c3aed, #5b21b6);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: #2d3748;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* gradient restricted to purple -> subtle cyan for contrast */
+  background-image: linear-gradient(to right, #7c3aed, #6d28d9, var(--color-cyan));
+}
+
+/* Atualização dos gradientes */
+.gradient-primary {
+  /* primary gradient limited to purple -> white highlights */
+  background-image: linear-gradient(to right, #6d28d9, #7c3aed, #c4b5fd);
+}
+
+.gradient-secondary {
+  background-image: linear-gradient(to right, #ffffff, #7c3aed, #a78bfa);
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Adicione animações suaves */
+@layer utilities {
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+}
+
+/* Adicione estas classes para transições suaves */
+.transition-theme {
+  transition-property: all;
+  transition-duration: 500ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Estilização da barra de progresso do vídeo */
+iframe::-webkit-media-controls-timeline {
+  background-color: #7c3aed !important;
+}
+
+iframe::-webkit-media-controls-progress-bar {
+  background-color: #7c3aed !important;
+}
+
+/* Cor da barra de progresso */
+::-webkit-media-controls-timeline {
+  background-color: #7c3aed !important;
+}
+
+::-webkit-media-controls-progress-bar {
+  background-color: #7c3aed !important;
+}
+
+/* Estilização dos controles de vídeo */
+.video-custom-controls::-webkit-media-controls-timeline {
+  background-color: #8b5cf6 !important;
+}
+
+.video-custom-controls::-webkit-media-controls-progress-bar {
+  background-color: #8b5cf6 !important;
+}
+
+.video-custom-controls::-webkit-media-controls-panel {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.video-custom-controls::-webkit-media-controls-play-button {
+  filter: hue-rotate(240deg);
+}
+
+/* Firefox */
+.video-custom-controls::-moz-range-progress {
+  background-color: #8b5cf6;
+}
+
+/* Edge e IE */
+.video-custom-controls::-ms-fill-lower {
+  background-color: #8b5cf6;
+}
+
+/* Atualize os temas claro/escuro */
+.light-theme {
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+}
+
+.dark-theme {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Card styling */
+.group {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.group:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+/* Animação para o Cookie Consent */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+/* Animação de rotação lenta */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+/* Animação de pulse para a sombra do vídeo */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* Animação de rotação lenta para a segunda camada */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 15s linear infinite;
+}
+
+/* Skills cards styling inspired by jhondev.social: minimal, glassy, subtle float */
+.skills-card {
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  border: 1px solid rgba(163,108,253,0.06);
+  box-shadow: 0 6px 18px rgba(99,102,241,0.06);
+  transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
+}
+.skills-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(99,102,241,0.12);
+}
+.skills-card img { filter: none; }
+
+/* Text stroke utilities for outlined text */
+.text-stroke-3 {
+  -webkit-text-stroke-width: 3px;
+  text-stroke-width: 3px;
+  paint-order: stroke fill;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke-color: white;
+  text-stroke-color: white;
+}
+
+.text-stroke-black {
+  -webkit-text-stroke-color: black;
+  text-stroke-color: black;
+}
+
+/* Matrix / hacker background */
+.matrix-container { z-index: 0; pointer-events: none; }
+.matrix-column {
+  position: absolute;
+  top: -120%;
+  width: 3.5%;
+  bottom: -20%;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.matrix-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform: translateY(-10%);
+  animation: matrixFall 12s linear infinite;
+  opacity: 0.8;
+}
+.matrix-row { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; font-size: 12px; line-height: 10px; }
+.matrix-dark .matrix-row { color: rgba(186, 150, 255, 0.95); text-shadow: 0 1px 6px rgba(124,58,237,0.18); }
+.matrix-light .matrix-row { color: rgba(168, 138, 255, 0.55); text-shadow: 0 1px 6px rgba(124,58,237,0.08); }
+
+@keyframes matrixFall {
+  0% { transform: translateY(-40%); opacity: 0.06; }
+  20% { opacity: 0.16; }
+  50% { transform: translateY(40%); opacity: 0.28; }
+  100% { transform: translateY(120%); opacity: 0.02; }
+}
+
+/* Header logo styling */
+.header-logo { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 12px; }
+.header-logo img { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; transition: transform 300ms ease; }
+.header-logo:focus, .header-logo:hover img { transform: scale(1.06) rotate(6deg); }
+
+/* Light theme overrides for cards */
+.light .skills-card { background: rgba(255,255,255,0.9); border: 1px solid rgba(163,108,253,0.12); box-shadow: 0 8px 20px rgba(163,108,253,0.06); }
+.dark .skills-card { background: rgba(10,10,12,0.6); border: 1px solid rgba(163,108,253,0.05); box-shadow: 0 8px 22px rgba(124,58,237,0.08); }
